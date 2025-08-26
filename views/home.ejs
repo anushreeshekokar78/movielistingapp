@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🎬 Movie List</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    .dark-mode {
+  background-color: #121212;
+  color: white;
+}
+    .dark-mode .table {
+      color: white;
+    }
+    .dark-mode .table thead {
+      background-color: #1e1e1e;
+    }
+    .dark-mode .table tbody tr {
+      background-color: #2c2c2c;
+    }
+    .dark-mode .table tbody tr:nth-child(even) {
+      background-color: #3a3a3a;
+    }
+  </style>
+</head>
+<body class="p-4">
+
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2>🎥 Movie List</h2>
+      <div>
+        <a href="/add" class="btn btn-primary">➕ Add Movie</a>
+        <button id="darkModeToggle" class="btn btn-secondary">THEME CHANGE</button>
+      </div>
+    </div>
+
+    <form class="row g-2 mb-3" method="GET" action="/">
+      <div class="col-md-3">
+        <input type="text" name="search" value="<%= search || '' %>" class="form-control" placeholder="Search Title...">
+      </div>
+      <div class="col-md-2">
+        <input type="number" name="year" value="<%= year || '' %>" class="form-control" placeholder="Year">
+      </div>
+      <div class="col-md-2">
+        <input type="text" name="genre" value="<%= genre || '' %>" class="form-control" placeholder="Genre">
+      </div>
+      <div class="col-md-2">
+        <select name="sort" class="form-select">
+          <option value="">Sort by</option>
+          <option value="title">Title</option>
+          <option value="year">Year</option>
+          <option value="rating">Rating</option>
+          <option value="title" <%= sort === 'title' ? 'selected' : '' %>>Title</option>
+<option value="year" <%= sort === 'year' ? 'selected' : '' %>>Year</option>
+<option value="rating" <%= sort === 'rating' ? 'selected' : '' %>>Rating</option>
+
+        </select>
+      </div>
+      <div class="col-md-2">
+        <button class="btn btn-success w-100">🔍 Search</button>
+      </div>
+    </form>
+
+    <table class="table table-striped table-bordered align-middle text-center">
+      <thead class="table-dark">
+        <tr>
+          <th>#</th><th>Title</th><th>Year</th><th>Production</th><th>Genre</th><th>Rating</th>
+          <th>Runtime</th><th>Director</th><th>Description</th><th>Review</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% movies.forEach((movie, index) => { %>
+          <tr>
+            <td><%= index + 1 %></td>
+            <td><%= movie.title %></td>
+            <td><%= movie.year %></td>
+            <td><%= movie.production %></td>
+            <td><%= movie.genre %></td>
+            <td><%= movie.rating %></td>
+            <td><%= movie.runtime %></td>
+            <td><%= movie.director %></td>
+            <td><%= movie.description %></td>
+            <td><%= movie.movieimg %></td>
+            <td><%= movie.review || "No review" %></td>
+            <td>
+              <a href="/edit/<%= movie._id %>" class="btn btn-sm btn-warning"> EDIT</a>
+              <form method="POST" action="/delete/<%= movie._id %>" style="display:inline;">
+                <button class="btn btn-sm btn-danger" onclick="return confirm('Delete this movie?')">DELETE</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+  // Check saved mode on load
+  document.addEventListener("DOMContentLoaded", () => {
+    const body = document.body;
+    if (localStorage.getItem("theme") === "dark") {
+      body.classList.add("dark-mode");
+    }
+
+    const toggle = document.getElementById("darkModeToggle");
+    if (toggle) {
+      toggle.addEventListener("click", () => {
+        body.classList.toggle("dark-mode");
+        if (body.classList.contains("dark-mode")) {
+          localStorage.setItem("theme", "dark");
+        } else {
+          localStorage.setItem("theme", "light");
+        }
+      });
+    }
+  });
+</script>
+
+
+</body>
+</html>

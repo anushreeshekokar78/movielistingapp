@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Movie</title>
+  <style>
+    body {
+      font-family: Arial;
+      padding: 30px;
+    }
+    form {
+      max-width: 700px;
+      margin: auto;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+    }
+    button {
+      padding: 10px 20px;
+      background-color: #f39c12;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #e67e22;
+    }
+  </style>
+</head>
+<body>
+  <h1>Edit Movie</h1>
+  <form action="/edit/<%= movie._id %>" method="POST">
+    <input type="text" name="title" value="<%= movie.title %>" required>
+    <input type="number" name="year" value="<%= movie.year %>" required>
+    <input type="text" name="production" value="<%= movie.production %>">
+    <input type="text" name="genre" value="<%= movie.genre %>">
+    <input type="text" name="rating" value="<%= movie.rating %>">
+    <input type="text" name="runtime" value="<%= movie.runtime %>">
+    <input type="text" name="director" value="<%= movie.director %>">
+    <textarea name="description"><%= movie.description %></textarea>
+    <textarea name="review"><%= movie.review %></textarea>
+    <button type="submit">Update Movie</button>
+  </form>
+</body>
+</html>

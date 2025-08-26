@@ -1,0 +1,52 @@
+[
+  {
+    "title": "Inception",
+    "year": 2010,
+    "production": "Warner Bros.",
+    "genre": "Sci-Fi",
+    "rating": 8.8,
+    "runtime": 148,
+    "director": "Christopher Nolan",
+    "description": "A mind-bending thriller about dreams within dreams."
+  },
+  {
+    "title": "The Dark Knight",
+    "year": 2008,
+    "production": "Warner Bros.",
+    "genre": "Action",
+    "rating": 9.0,
+    "runtime": 152,
+    "director": "Christopher Nolan",
+    "description": "Batman faces off against the Joker in Gotham City."
+  },
+  {
+    "title": "Interstellar",
+    "year": 2014,
+    "production": "Paramount Pictures",
+    "genre": "Adventure",
+    "rating": 8.6,
+    "runtime": 169,
+    "director": "Christopher Nolan",
+    "description": "A team travels through a wormhole to save humanity."
+  },
+  {
+    "title": "The Matrix",
+    "year": 1999,
+    "production": "Warner Bros.",
+    "genre": "Sci-Fi",
+    "rating": 8.7,
+    "runtime": 136,
+    "director": "The Wachowskis",
+    "description": "A hacker discovers the reality is a simulation."
+  },
+  {
+    "title": "Interstellar",
+    "year": 2014,
+    "production": "Paramount Pictures",
+    "genre": "Adventure",
+    "rating": 8.6,
+    "runtime": 169,
+    "director": "Christopher Nolan",
+    "description": "A team travels through a wormhole to save humanity."
+  }
+]

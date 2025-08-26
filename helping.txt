@@ -1,0 +1,111 @@
+const express = require("express");
+const path = require("path");
+const connectDB = require("./config/db");
+const Movie = require("./models/Movie"); // import Movie model
+
+const app = express();
+
+// Middleware
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+
+// Set EJS as view engine
+app.set('views', path.join(__dirname, 'views'));
+app.set("view engine", "ejs");
+
+// Connect to MongoDB
+connectDB();
+
+// Routes forr add
+app.get("/", async (req, res) => {
+  try {
+    const moviesList = await Movie.find(); // ✅ CHANGED: renamed from "movies" to "movies
+    
+
+    res.render("home", { movies: moviesList });  // ✅ CHANGED: pass as 'movies', value is 'moviesList'
+  } catch (err) {
+    console.error("ERROR:", err); // ✅ better error logging
+    res.status(500).send("Error fetching movies");
+  }
+});
+// GET form ADDD
+app.get("/add", (req, res) => {
+    res.render("add");
+});
+
+// POST form
+app.post("/add", async (req, res) => {
+    try {
+        const newMovie = new Movie(req.body);
+        await newMovie.save();
+        res.redirect("/");
+    } catch (err) {
+        res.status(500).send("Error saving movie: " + err.message);
+    }
+});
+//adddd
+// route for edit button
+app.get("/edit/:id", async (req, res) => {
+  try {
+    const movie = await Movie.findById(req.params.id);
+    res.render("edit", { movie });
+  } catch (err) {
+    res.status(500).send("Movie not found");
+  }
+});
+//route for the detele 
+app.get('/delete/:id', async (req, res) => {
+  const movieId = req.params.id;
+
+  try {
+    await Movie.findByIdAndDelete(movieId);
+    res.redirect('/');
+  } catch (err) {
+    console.error("Delete error:", err);
+    res.status(500).send("Error deleting movie");
+  }
+});
+app.get("/", async (req, res) => {
+  try {
+    const search = req.query.search;
+    let query = {};
+    if (search) {
+      query.title = { $regex: search, $options: 'i' }; // case-insensitive
+    }
+
+    const movies = await Movie.find(query);
+    res.render("home", { movies, search });
+  } catch (err) {
+    res.status(500).send("Error fetching movies");
+  }
+});
+const { search, year, genre } = req.query;
+let query = {};
+
+if (search) query.title = { $regex: search, $options: 'i' };
+if (year) query.year = year;
+if (genre) query.genre = genre;
+
+const movies = await Movie.find(query);
+
+
+// Handle edit submission
+app.post("/edit/:id", async (req, res) => {
+  const { title, year, production, genre, rating, runtime, director, description, review } = req.body;
+  try {
+    await Movie.findByIdAndUpdate(req.params.id, {
+      title, year, production, genre, rating, runtime, director, description, review
+    });
+    res.redirect("/");
+  } catch (err) {
+    res.status(500).send("Error updating movie");
+  }
+});
+
+
+// Start server
+const PORT = 3000;
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
